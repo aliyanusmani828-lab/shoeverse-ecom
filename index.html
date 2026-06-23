@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShoeVerse - Premium Shoes</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800 tracking-wider">SHOE<span class="text-red-500">VERSE</span></a>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#" class="hover:text-red-500 transition">Home</a>
+                <a href="#" class="hover:text-red-500 transition">Shop</a>
+                <a href="#" class="hover:text-red-500 transition">About</a>
+            </div>
+            <!-- Cart Icon -->
+            <div class="relative cursor-pointer" id="cart-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-gray-700 hover:text-red-500 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="bg-gray-900 text-white py-20 px-6 text-center bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200');">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Step Up Your Style</h1>
+        <p class="text-lg md:text-xl text-gray-300 mb-8">Get up to 40% off on premium running and casual shoes.</p>
+        <a href="#shop" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">Shop Now</a>
+    </header>
+
+    <!-- PRODUCTS SECTION -->
+    <main id="shop" class="container mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Featured Sneakers</h2>
+        
+        <!-- Products Grid (JavaScript se data yahan aayega) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Dynamic products load honge -->
+        </div>
+    </main>
+<section class="bg-white border-t border-b py-12 px-6 mt-12">
+        <div class="container mx-auto max-w-lg bg-gray-50 p-8 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Admin Panel - Add New Shoe</h2>
+            
+            <form id="admin-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Shoe Name</label>
+                    <input type="text" id="shoe-name" placeholder="e.g., Nike Air Jordan" class="w-full p-2 border rounded mt-1" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Price ($)</label>
+                    <input type="number" id="shoe-price" placeholder="e.g., 150" class="w-full p-2 border rounded mt-1" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Image URL</label>
+                    <input type="url" id="shoe-image" placeholder="Paste link or leave empty for default" class="w-full p-2 border rounded mt-1">
+                </div>
+                <button type="submit" class="w-full bg-gray-800 hover:bg-black text-white font-bold py-2 rounded transition">
+                    Add Product to Website
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center">
+        <p>&copy; 2026 ShoeVerse. All rights reserved.</p>
+    </footer>
+<!-- CART SIDEBAR MODAL -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6 h-full flex flex-col justify-between">
+            <div>
+                <!-- Header -->
+                <div class="flex justify-between items-center border-b pb-4 mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Your Cart</h2>
+                    <button id="close-cart-btn" class="text-gray-500 hover:text-red-500 font-bold text-2xl">&times;</button>
+                </div>
+                
+                <!-- Cart Items List (JavaScript se dynamic load hoga) -->
+                <div id="cart-items-container" class="space-y-4 overflow-y-auto max-h-[60vh]">
+                    <!-- Items yahan aayenge -->
+                </div>
+            </div>
+
+            <!-- Footer & Total Bill -->
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center font-bold text-lg text-gray-800 mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-lg transition text-center block">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+            <button id="close-checkout-btn" class="absolute top-4 right-4 text-gray-500 hover:text-red-500 font-bold text-2xl">&times;</button>
+            
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                💳 Secure Checkout
+            </h3>
+            
+            <form id="payment-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Cardholder Name</label>
+                    <input type="text" placeholder="Aliyan" class="w-full p-2 border rounded mt-1" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Card Number</label>
+                    <input type="text" placeholder="4111 2222 3333 4444" max="16" class="w-full p-2 border rounded mt-1" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" class="w-full p-2 border rounded mt-1" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">CVV</label>
+                        <input type="password" placeholder="***" max="3" class="w-full p-2 border rounded mt-1" required>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4 mt-6">
+                    <div class="flex justify-between font-bold text-gray-800 mb-4">
+                        <span>Payable Amount:</span>
+                        <span id="modal-total">$0.00</span>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition">
+                        Pay Now Securely
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
